@@ -1,0 +1,75 @@
+﻿<Window x:Class="PhoneShop.Views.Director.DirectorTaskView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Выставить задачу" Height="600" Width="800"
+        Background="{StaticResource BackgroundLightBrush}">
+    <DockPanel>
+        <!-- Хедер с кнопкой возвращения в каталог -->
+        <Border DockPanel.Dock="Top" Height="50" Background="{StaticResource PrimaryLightBrush}">
+            <Grid>
+                <Button Width="32" Height="32"
+                    HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Margin="0,0,16,0"
+                    Command="{Binding OpenCatalogCommand}"
+                    Style="{StaticResource FlatButtonWithoutHighlight}"
+                    ToolTip="Назад">
+                    <Image Source="/Resources/back.png" Stretch="Uniform" />
+                </Button>
+                <TextBlock Text="Выставление задач" FontSize="20" FontWeight="Bold"
+                       Foreground="White"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center" />
+            </Grid>
+        </Border>
+        <Grid Margin="20">
+
+            <Border 
+        Background="{StaticResource PrimaryLightBrush}"
+        CornerRadius="8"
+        Width="500"
+        VerticalAlignment="Center"
+        HorizontalAlignment="Center"
+        Padding="20">
+                <StackPanel>
+                    <!-- Выбор менеджера -->
+                    <ComboBox ItemsSource="{Binding Managers}" 
+                      Margin="10"
+                      SelectedItem="{Binding SelectedManager}"
+                      DisplayMemberPath="full_name"
+                      BorderBrush="{StaticResource PrimaryBorderBrush}"
+                      Padding="5"/>
+
+                    <!-- Заголовок задачи -->
+                    <TextBox Text="{Binding TaskTitle}" Margin="10" Tag="Заголовок" BorderBrush="{StaticResource PrimaryBorderBrush}" Padding="5" Style="{StaticResource WatermarkedTextBox}"/>
+
+                    <!-- Описание задачи -->
+                    <TextBox Text="{Binding TaskDescription}" Height="80" Margin="10" Tag="Описание" BorderBrush="{StaticResource PrimaryBorderBrush}" Padding="5" Style="{StaticResource WatermarkedTextBox}"/>
+
+                    <!-- Срок выполнения -->
+                    <DatePicker SelectedDate="{Binding DueDate}" 
+                        Margin="10"
+                        Tag="Срок выполнения"
+                        BorderBrush="{StaticResource PrimaryBorderBrush}"
+                        Padding="5"/>
+
+                    <!-- Приоритет -->
+                    <ComboBox ItemsSource="{Binding Priorities}" 
+                      Margin="10"
+                      SelectedItem="{Binding SelectedPriority}"
+                      BorderBrush="{StaticResource PrimaryBorderBrush}"
+                      Padding="5"/>
+
+                    <!-- Кнопка сохранения -->
+                    <Button Content="Сохранить задачу" 
+                    Width="150" Height="30"
+                    Margin="10"
+                    HorizontalAlignment="Center"
+                    Background="{StaticResource PrimaryLightBrush}"
+                    Foreground="{StaticResource TextLightBrush}"
+                    Command="{Binding SaveTaskCommand}" 
+                    Style="{StaticResource FlatButtonWithoutHighlight}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

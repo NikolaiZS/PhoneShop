@@ -1,0 +1,87 @@
+﻿<Window x:Class="PhoneShop.Views.Manager.AddNewPhoneView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:PhoneShop.Controls"
+        Title="Добавить новый товар" Height="900" Width="920"
+        Background="{StaticResource BackgroundLightBrush}" WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Window.Resources>
+        <controls:ZeroToEmptyConverter x:Key="ZeroToEmptyConverter"/>
+    </Window.Resources>
+    <DockPanel>
+        <!-- Хедер с кнопкой возвращения в каталог -->
+        <Border DockPanel.Dock="Top" Height="50" Background="{StaticResource PrimaryLightBrush}">
+            <Grid>
+                <Button Width="32" Height="32"
+                    HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Margin="0,0,16,0"
+                    Command="{Binding OpenCatalogCommand}"
+                    Style="{StaticResource FlatButtonWithoutHighlight}"
+                    ToolTip="Назад">
+                    <Image Source="/Resources/back.png" Stretch="Uniform" />
+                </Button>
+                <TextBlock Text="Добавление новой модели" FontSize="20" FontWeight="Bold"
+                       Foreground="White"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center" />
+            </Grid>
+        </Border>
+        <Grid Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="350"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border Background="{StaticResource PrimaryLightBrush}"
+            Grid.Column="0"
+            CornerRadius="8"
+            Width="300"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Left"
+            Padding="20">
+                <StackPanel>
+                    <ComboBox ItemsSource="{Binding Brands}" SelectedItem="{Binding SelectedBrand}" DisplayMemberPath="brand_name" Margin="10"/>
+                    <TextBox Text="{Binding ModelName}" Tag="Модель телефона" BorderBrush="{StaticResource PrimaryBorderBrush}" Padding="5" Margin="10" Style="{StaticResource WatermarkedTextBox}"/>
+                    <TextBox Text="{Binding OperatingSystem}" Tag="Операционная система" BorderBrush="{StaticResource PrimaryBorderBrush}" Padding="5" Margin="10" Style="{StaticResource WatermarkedTextBox}"/>
+                    <TextBox Text="{Binding ReleaseYear, Converter={StaticResource ZeroToEmptyConverter}}" Tag="Год выпуска" BorderBrush="{StaticResource PrimaryBorderBrush}" Padding="5" Margin="10" Style="{StaticResource WatermarkedTextBox}"/>
+                    <TextBox Text="{Binding ScreenSize, Converter={StaticResource ZeroToEmptyConverter}}" Tag="Диагональ экрана" BorderBrush="{StaticResource PrimaryBorderBrush}" Padding="5" Margin="10" Style="{StaticResource WatermarkedTextBox}"/>
+                    <TextBox Text="{Binding RamGb, Converter={StaticResource ZeroToEmptyConverter}}" Tag="RAM (ГБ)" BorderBrush="{StaticResource PrimaryBorderBrush}" Padding="5" Margin="10" Style="{StaticResource WatermarkedTextBox}"/>
+                    <TextBox Text="{Binding StorageGb, Converter={StaticResource ZeroToEmptyConverter}}" Tag="Память (ГБ)" BorderBrush="{StaticResource PrimaryBorderBrush}" Padding="5" Margin="10" Style="{StaticResource WatermarkedTextBox}"/>
+                    <TextBox Text="{Binding BatteryMah, Converter={StaticResource ZeroToEmptyConverter}}" Tag="Ёмкость аккумулятора (мАч)" BorderBrush="{StaticResource PrimaryBorderBrush}" Padding="5" Margin="10" Style="{StaticResource WatermarkedTextBox}"/>
+                    <TextBox Text="{Binding Processor}" Tag="Процессор" BorderBrush="{StaticResource PrimaryBorderBrush}" Padding="5" Margin="10" Style="{StaticResource WatermarkedTextBox}"/>
+                    <TextBox Text="{Binding CameraMainMp, Converter={StaticResource ZeroToEmptyConverter}}" Tag="Камера (МП)" BorderBrush="{StaticResource PrimaryBorderBrush}" Padding="5" Margin="10" Style="{StaticResource WatermarkedTextBox}"/>
+                    <TextBox Text="{Binding Description}" Tag="Описание" BorderBrush="{StaticResource PrimaryBorderBrush}" Padding="5" Margin="10" Style="{StaticResource WatermarkedTextBox}"/>
+                    <TextBox Text="{Binding Price, Converter={StaticResource ZeroToEmptyConverter}}" Tag="Цена" BorderBrush="{StaticResource PrimaryBorderBrush}" Padding="5" Margin="10" Style="{StaticResource WatermarkedTextBox}"/>
+                    <Button Content="Загрузить изображение" 
+                    HorizontalAlignment="Center"
+                    Width="220" Height="30"
+                    Margin="10"
+                    Command="{Binding SelectImageCommand}"
+                    Background="{StaticResource PrimaryLightBrush}"
+                    Foreground="{StaticResource TextLightBrush}"
+                    Style="{StaticResource FlatButton}"/>
+
+                    <Button Content="Сохранить товар" 
+                    Width="220" Height="30"
+                    Margin="10"
+                    VerticalAlignment="Bottom"
+                    HorizontalAlignment="Center"
+                    Background="{StaticResource PrimaryLightBrush}"
+                    Foreground="{StaticResource TextLightBrush}"
+                    Command="{Binding SavePhoneCommand}" 
+                    Style="{StaticResource FlatButton}"/>
+                </StackPanel>
+            </Border>
+            <StackPanel Grid.Column="1">
+                <Border Background="{StaticResource PrimaryLightBrush}"
+                Grid.Column="0"
+                CornerRadius="8"
+                Width="500"
+                Height="765"
+                VerticalAlignment="Bottom"
+                HorizontalAlignment="Center"
+                Padding="20">
+                    <Image Source="{Binding SelectedImage}" Width="450" Height="640" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</Window>

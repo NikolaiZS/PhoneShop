@@ -1,0 +1,49 @@
+﻿<Window x:Class="PhoneShop.Views.Admin.AdminUsersControlView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление пользователями" Height="600" Width="800"
+        Background="{StaticResource BackgroundLightBrush}" WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid>
+        <DataGrid x:Name="UsersDataGrid"
+                  ItemsSource="{Binding Users}" 
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  HeadersVisibility="Column"
+                  RowHeight="30"
+                  BorderBrush="{StaticResource PrimaryBorderBrush}"
+                  ColumnHeaderStyle="{StaticResource DataGridColumnHeaderStyle}"
+                  RowStyle="{StaticResource DataGridRowStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding user_id}" IsReadOnly="True" Width="20"/>
+                <DataGridTextColumn Header="Имя" Binding="{Binding username}" IsReadOnly="True" Width="*"/>
+                <DataGridTextColumn Header="Email" Binding="{Binding email}" IsReadOnly="True" Width="*"/>
+                <DataGridTextColumn Header="Роль" Binding="{Binding role}" IsReadOnly="True" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center" Orientation="Horizontal" Margin="10">
+            <Button Content="Добавить" 
+                    Width="100" Height="30"
+                    Background="{StaticResource PrimaryLightBrush}"
+                    Foreground="{StaticResource TextLightBrush}"
+                    Command="{Binding AddUserCommand}" 
+                    Style="{StaticResource FlatButtonWithoutHighlight}"/>
+            <Button Content="Редактировать" 
+                    Margin="10 0 0 0"
+                    Width="100" Height="30"
+                    Background="{StaticResource AccentGoldBrush}"
+                    Foreground="{StaticResource TextLightBrush}"
+                    Command="{Binding EditUserCommand}" 
+                    CommandParameter="{Binding SelectedItem, ElementName=UsersDataGrid}"
+                    Style="{StaticResource FlatButtonWithoutHighlight}"/>
+            <Button Content="Удалить" 
+                    Margin="10 0 0 0"
+                    Width="100" Height="30"
+                    Background="{StaticResource AccentRedBrush}"
+                    Foreground="{StaticResource TextLightBrush}"
+                    Command="{Binding DeleteUserCommand}" 
+                    CommandParameter="{Binding SelectedItem, ElementName=UsersDataGrid}"
+                    Style="{StaticResource FlatButtonWithoutHighlight}"/>
+        </StackPanel>
+    </Grid>
+</Window>

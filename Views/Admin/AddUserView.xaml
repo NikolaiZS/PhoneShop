@@ -1,0 +1,52 @@
+﻿<Window x:Class="PhoneShop.Views.Admin.AddUserView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:PhoneShop.Controls"
+        Title="Добавить пользователя" Height="370" Width="400"
+        Background="{StaticResource BackgroundLightBrush}" WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid>
+        <Border Background="{StaticResource PrimaryLightBrush}"
+                CornerRadius="8"
+                Width="300"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Padding="20">
+        <StackPanel Margin="10">
+            
+                <TextBox 
+                     Text="{Binding Username}" 
+                     Tag="Логин пользователя" 
+                     Margin="10" 
+                     Style="{StaticResource WatermarkedTextBox}"/>
+                <TextBox 
+                    Text="{Binding Fullname}" 
+                    Tag="Полное имя пользователя" 
+                    Margin="10" 
+                    Style="{StaticResource WatermarkedTextBox}"/>
+                <TextBox 
+                     Text="{Binding Email}" 
+                     Tag="Email" 
+                     Margin="10" 
+                     Style="{StaticResource WatermarkedTextBox}"/>
+                <controls:BindablePasswordBox 
+                     x:Name="PassBox"
+                     Password="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     Watermark="Введите пароль"
+                     Height="25"
+                     Margin="10"/>
+                <ComboBox 
+                     ItemsSource="{Binding Roles}" 
+                     SelectedItem="{Binding SelectedRole}"
+                     DisplayMemberPath="DisplayName"
+                     Margin="10"/>
+            <Button 
+                     Content="Сохранить" 
+                     Margin="10"
+                     Command="{Binding SaveCommand}" 
+                     Background="{StaticResource PrimaryLightBrush}" 
+                     Foreground="{StaticResource TextLightBrush}"/>
+            
+        </StackPanel>
+        </Border>
+    </Grid>
+</Window>

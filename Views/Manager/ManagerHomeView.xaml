@@ -1,0 +1,50 @@
+﻿<Window x:Class="PhoneShop.Views.Manager.ManagerHomeView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Менеджер" Height="550" Width="600" WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid>
+        <Border 
+        Background="{StaticResource PrimaryLightBrush}"
+        CornerRadius="8"
+        Width="300"
+        VerticalAlignment="Center"
+        HorizontalAlignment="Center"
+        Padding="20">
+            <WrapPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Button Content="Отчеты" 
+                    Width="200" Height="50"
+                    Margin="20"
+                    Background="{StaticResource AccentGoldBrush}"
+                    Foreground="{StaticResource TextLightBrush}"
+                    Command="{Binding NavigateToReportsCommand}" 
+                    Style="{StaticResource FlatButton}"/>
+                <Button Content="Поставки" 
+                    Width="200" Height="50"
+                    Margin="20"
+                    Foreground="{StaticResource TextLightBrush}"
+                    Command="{Binding NavigateToSuppliesCommand}" 
+                    Style="{StaticResource FlatButton}"/>
+                <Button Content="Задачи" 
+                    Width="200" Height="50"
+                    Margin="20"
+                    Background="{StaticResource AccentRedBrush}"
+                    Foreground="{StaticResource TextLightBrush}"
+                    Command="{Binding NavigateToTasksCommand}" 
+                    Style="{StaticResource FlatButton}"/>
+                <Button Content="Склад" 
+                    Width="200" Height="50"
+                    Margin="20"
+                    Background="{StaticResource AccentDarkRedBrush}"
+                    Foreground="{StaticResource TextLightBrush}"
+                    Command="{Binding NavigateToWarehouseCommand}" 
+                    Style="{StaticResource FlatButton}"/>
+                <Button Content="Добавить товар" 
+                    Width="200" Height="50"
+                    Margin="20"
+                    Foreground="{StaticResource TextLightBrush}"
+                    Command="{Binding NavigateToAddNewPhoneCommand}" 
+                    Style="{StaticResource FlatButton}"/>
+            </WrapPanel>
+        </Border>
+    </Grid>
+</Window>
